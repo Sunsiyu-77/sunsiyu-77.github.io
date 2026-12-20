@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>写给小培颖的一封信</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(90% 60% at 85% 0%, rgba(255,107,157,.28) 0%, transparent 55%),
+      radial-gradient(80% 55% at 8% 18%, rgba(147,90,255,.30) 0%, transparent 55%),
+      radial-gradient(100% 70% at 50% 108%, rgba(255,61,113,.30) 0%, transparent 58%),
+      radial-gradient(120% 90% at 50% 0%, #35195c 0%, #1e0f3d 45%, #0d0620 100%);
+    color: #fff5f7;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  #fx  { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+  /* ---------- 星云光晕 / 极光 ---------- */
+  .nebula { position: fixed; border-radius: 50%; filter: blur(46px); z-index: 0; pointer-events: none; will-change: transform, opacity; }
+  .nebula.n1 { width: 56vmax; height: 56vmax; left: -18vmax; top: -22vmax;
+    background: radial-gradient(circle, rgba(255,77,141,.42), rgba(255,77,141,0) 65%); animation: drift1 17s ease-in-out infinite alternate; }
+  .nebula.n2 { width: 48vmax; height: 48vmax; right: -16vmax; top: 6vmax;
+    background: radial-gradient(circle, rgba(150,90,255,.40), rgba(150,90,255,0) 65%); animation: drift2 21s ease-in-out infinite alternate; }
+  .nebula.n3 { width: 52vmax; height: 52vmax; left: 16vmax; bottom: -28vmax;
+    background: radial-gradient(circle, rgba(255,140,90,.30), rgba(255,61,113,0) 65%); animation: drift1 24s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); opacity:.75; } to { transform: translate(6vmax,4vmax) scale(1.14); opacity:1; } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.1); opacity:1; } to { transform: translate(-5vmax,6vmax) scale(.94); opacity:.7; } }
+  .aurora { position: fixed; left: -20%; right: -20%; top: -12%; height: 42%; z-index: 0; pointer-events: none; opacity: .5;
+    background: linear-gradient(100deg, transparent 8%, rgba(255,143,171,.30) 30%, rgba(190,140,255,.26) 50%, rgba(255,205,150,.22) 68%, transparent 92%);
+    filter: blur(28px); transform: rotate(-6deg); animation: auroraWave 11s ease-in-out infinite alternate; }
+  @keyframes auroraWave { from { transform: rotate(-7deg) translateY(0); opacity:.34; } to { transform: rotate(-4deg) translateY(26px); opacity:.58; } }
+
+  /* ---------- 月亮 ---------- */
+  .moon-wrap { position: fixed; top: 5.5%; right: 8%; width: 84px; height: 84px; z-index: 1; pointer-events: none; }
+  .moon {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, #fffdf2, #ffedb8 52%, #f7d98d 82%, #eec27a);
+    box-shadow: 0 0 34px 12px rgba(255,228,165,.5), 0 0 100px 46px rgba(255,210,140,.20), 0 0 190px 90px rgba(255,160,190,.10);
+    animation: moonGlow 4.5s ease-in-out infinite;
+  }
+  @keyframes moonGlow {
+    0%,100% { box-shadow: 0 0 34px 12px rgba(255,228,165,.5), 0 0 100px 46px rgba(255,210,140,.20), 0 0 190px 90px rgba(255,160,190,.10); }
+    50%     { box-shadow: 0 0 44px 17px rgba(255,232,175,.65), 0 0 130px 60px rgba(255,215,150,.27), 0 0 230px 110px rgba(255,160,190,.15); }
+  }
+  .moon::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background:
+      radial-gradient(circle at 62% 30%, rgba(214,178,110,.38) 0 7px, transparent 8px),
+      radial-gradient(circle at 40% 62%, rgba(214,178,110,.33) 0 9px, transparent 10px),
+      radial-gradient(circle at 72% 68%, rgba(214,178,110,.28) 0 6px, transparent 7px),
+      radial-gradient(circle at 28% 34%, rgba(214,178,110,.25) 0 5px, transparent 6px);
+  }
+  .moon-ring { position: absolute; inset: -16px; border-radius: 50%; border: 1.5px solid rgba(255,225,170,.4);
+    animation: ringPulse 4.5s ease-in-out infinite; }
+  .moon-ring.r2 { inset: -34px; border-color: rgba(255,200,215,.20); animation-delay: 1.4s; }
+  @keyframes ringPulse { 0%,100% { transform: scale(1); opacity:.75; } 50% { transform: scale(1.09); opacity:.25; } }
+  .cloud { position: fixed; z-index: 1; pointer-events: none; border-radius: 999px; filter: blur(9px);
+    background: radial-gradient(ellipse at center, rgba(255,220,235,.34), rgba(255,220,235,0) 70%); animation: cloudDrift linear infinite; }
+  .cloud.c1 { width: 240px; height: 46px; top: 11%; left: -260px; animation-duration: 74s; }
+  .cloud.c2 { width: 320px; height: 56px; top: 24%; left: -340px; animation-duration: 105s; animation-delay: -46s; opacity:.7; }
+  .cloud.c3 { width: 200px; height: 40px; top: 4%;  left: -220px; animation-duration: 88s; animation-delay: -22s; opacity:.85; }
+  @keyframes cloudDrift { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 640px)); } }
+
+  /* ---------- 玫瑰花丛 / 花环 ---------- */
+  .roses { position: fixed; z-index: 1; pointer-events: none; filter: drop-shadow(0 8px 20px rgba(0,0,0,.4)); }
+  .roses.bl { left: -14px; bottom: -10px; width: min(210px, 44vw); }
+  .roses.br { right: -14px; bottom: -10px; width: min(210px, 44vw); transform: scaleX(-1); }
+  .roses.tl { left: -18px; top: -16px; width: min(150px, 34vw); transform: rotate(168deg); opacity:.92; }
+  .garland { position: fixed; left: 0; right: 0; z-index: 1; pointer-events: none; display: flex; justify-content: center; gap: 2px;
+    bottom: calc(-6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); opacity: .95; }
+  .garland svg { flex: 0 0 auto; animation: sway 3.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  @keyframes sway { from { transform: rotate(-4deg) translateY(1px); } to { transform: rotate(4deg) translateY(-2px); } }
+  .ground-glow { position: fixed; left: 0; right: 0; bottom: 0; height: 17%; z-index: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(255,61,113,.24), rgba(255,143,171,.08) 55%, transparent); }
+
+  /* ---------- 飘浮情话 ---------- */
+  #loveWords { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .love-word { position: absolute; bottom: -6%; white-space: nowrap; font-family: "Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    color: rgba(255,199,214,.85); text-shadow: 0 0 14px rgba(255,107,157,.75), 0 2px 8px rgba(0,0,0,.35);
+    animation: floatUp linear forwards; will-change: transform, opacity; }
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(-2deg); opacity: 0; }
+    10% { opacity: var(--op, .8); }
+    82% { opacity: var(--op, .8); }
+    100% { transform: translateY(-112vh) translateX(var(--drift, 30px)) rotate(3deg); opacity: 0; }
+  }
+  .pop-word { position: fixed; z-index: 8; pointer-events: none; transform: translate(-50%,-50%);
+    font-family: "Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight: 700; color: #ffd9e4;
+    text-shadow: 0 0 16px rgba(255,61,113,.95), 0 2px 10px rgba(0,0,0,.4); animation: popWord 1.5s ease-out forwards; white-space: nowrap; }
+  @keyframes popWord {
+    0% { opacity: 0; transform: translate(-50%,-30%) scale(.6); }
+    18% { opacity: 1; transform: translate(-50%,-60%) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%,-190%) scale(1); }
+  }
+
+  main { position: relative; z-index: 2; height: 100dvh; }
+  .screen {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    align-items: center; justify-content: safe center; text-align: center;
+    padding: 28px 26px calc(52px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    overflow-y: auto;
+  }
+  .screen.active { display: flex; animation: screenIn .8s ease; }
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(18px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  .serif { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; }
+
+  /* ---------- cover ---------- */
+  .cover-kicker { font-size: 14px; letter-spacing: .55em; text-indent: .55em; color: #ffc7d6; margin: 0 0 14px;
+    text-shadow: 0 0 16px rgba(255,107,157,.8); }
+  .names-ribbon { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 7px 22px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,61,113,.20), rgba(255,183,203,.16), rgba(255,61,113,.20));
+    border: 1px solid rgba(255,183,203,.55); backdrop-filter: blur(6px);
+    font-size: 16px; letter-spacing: .3em; text-indent: .3em; color: #ffe3ec;
+    box-shadow: 0 0 26px rgba(255,77,141,.35), inset 0 0 18px rgba(255,143,171,.18); }
+  .names-ribbon .rh { color: #ff3d71; letter-spacing: 0; text-indent: 0; font-size: 18px; animation: beat 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255,61,113,.9)); }
+  .cover-title { font-size: clamp(38px, 11vw, 58px); line-height: 1.35; margin: 0; font-weight: 600;
+    background: linear-gradient(115deg, #fff 15%, #ffd9e4 38%, #ff8fab 55%, #ffe3ae 72%, #fff 92%);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 26px rgba(255,107,157,.5)); animation: shimmer 5s ease-in-out infinite; }
+  @keyframes shimmer { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+  .cover-sub { margin: 18px 0 0; font-size: 15px; line-height: 1.9; color: rgba(255,240,244,.85);
+    text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  .love-line { margin: 14px 0 0; min-height: 26px; font-size: 16.5px; letter-spacing: .12em; color: #ffd9a0;
+    text-shadow: 0 0 18px rgba(255,190,110,.75), 0 2px 10px rgba(0,0,0,.4); transition: opacity .6s ease; }
+  .days-pill {
+    margin: 16px 0 0; padding: 8px 20px; border-radius: 999px;
+    background: rgba(255,143,171,.16); border: 1px solid rgba(255,183,203,.5);
+    backdrop-filter: blur(6px); font-size: 14.5px; letter-spacing: .14em; color: #ffd9e4;
+    box-shadow: 0 0 22px rgba(255,77,141,.28);
+  }
+  .days-pill strong { color: #ff8fab; font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .heart-stage { position: relative; width: 190px; height: 168px; margin: 26px 0 2px;
+    display: flex; align-items: center; justify-content: center; }
+  .heart-halo { position: absolute; width: 168px; height: 168px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,77,141,.42), rgba(255,77,141,0) 68%); animation: haloPulse 2.4s ease-in-out infinite; }
+  @keyframes haloPulse { 0%,100% { transform: scale(.92); opacity:.75; } 50% { transform: scale(1.12); opacity:1; } }
+  .orbit { position: absolute; inset: 0; animation: orbitSpin 11s linear infinite; }
+  .orbit.o2 { animation-duration: 16s; animation-direction: reverse; }
+  @keyframes orbitSpin { to { transform: rotate(360deg); } }
+  .orbit span { position: absolute; left: 50%; top: 50%; color: #ff8fab; line-height: 1;
+    text-shadow: 0 0 10px rgba(255,77,141,.95); animation: orbitCounter 11s linear infinite; }
+  .orbit.o2 span { animation-duration: 16s; animation-direction: reverse; color: #ffd9a0; text-shadow: 0 0 10px rgba(255,200,110,.95); }
+  @keyframes orbitCounter { to { transform: rotate(-360deg); } }
+  .big-heart { position: relative; animation: beat 1.6s ease-in-out infinite; filter: drop-shadow(0 12px 32px rgba(255,77,125,.65)); }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    12% { transform: scale(1.15); }
+    24% { transform: scale(1); }
+    36% { transform: scale(1.1); }
+    52% { transform: scale(1); }
+  }
+  .btn {
+    appearance: none; border: 0; cursor: pointer; min-height: 52px;
+    padding: 14px 42px; border-radius: 999px; font-size: 17px; letter-spacing: .18em; text-indent: .18em;
+    font-family: inherit; font-weight: 600; color: #fff; position: relative;
+    background: linear-gradient(135deg, #ff6b9d, #ff3d71 55%, #e91e63);
+    box-shadow: 0 12px 34px rgba(255,61,113,.5), 0 0 30px rgba(255,77,141,.35), inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: btnGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes btnGlow {
+    0%,100% { box-shadow: 0 12px 34px rgba(255,61,113,.5), 0 0 22px rgba(255,77,141,.3), inset 0 1px 0 rgba(255,255,255,.4); }
+    50%     { box-shadow: 0 12px 40px rgba(255,61,113,.62), 0 0 44px rgba(255,77,141,.55), inset 0 1px 0 rgba(255,255,255,.4); }
+  }
+  .btn:active { transform: scale(.96); }
+  .btn.ghost {
+    background: rgba(255,255,255,.09); color: #ffd9e4; font-weight: 500;
+    border: 1px solid rgba(255,183,203,.5); box-shadow: none; backdrop-filter: blur(6px); animation: none;
+  }
+  .hint { margin-top: 16px; font-size: 12.5px; color: rgba(255,220,230,.65); letter-spacing: .12em; }
+  .mini-hearts { letter-spacing: .5em; text-indent: .5em; color: #ff8fab; font-size: 13px; margin-top: 12px;
+    text-shadow: 0 0 12px rgba(255,77,141,.9); }
+
+  /* ---------- letter ---------- */
+  .letter-card {
+    position: relative; width: min(560px, 100%); text-align: left; border-radius: 22px;
+    background:
+      radial-gradient(circle at 92% 6%, rgba(255,143,171,.20), transparent 34%),
+      linear-gradient(165deg, rgba(255,250,246,.98), rgba(255,235,240,.96));
+    color: #4a2b3a; padding: 36px 30px 30px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 46px rgba(255,107,157,.30), 0 0 0 1px rgba(255,255,255,.4);
+    transform: rotate(-.6deg);
+  }
+  .letter-card::before { content: ""; position: absolute; inset: 10px; border-radius: 16px; pointer-events: none;
+    border: 1.5px dashed rgba(233,30,99,.30); }
+  .letter-rose { position: absolute; top: -26px; right: 6px; width: 92px; transform: rotate(14deg);
+    filter: drop-shadow(0 8px 16px rgba(160,20,60,.35)); pointer-events: none; }
+  .letter-card h2 { margin: 0 0 16px; font-size: 22px; letter-spacing: .14em; color: #c2185b; font-weight: 600; }
+  .letter-hearts { color: #e91e63; letter-spacing: .45em; font-size: 12px; margin: -6px 0 14px; }
+  #letterText { font-size: 16.5px; line-height: 2.05; min-height: 300px; white-space: pre-wrap; margin: 0; }
+  #letterText .cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.18em;
+    background: #e91e63; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sign { text-align: right; margin-top: 14px; font-size: 16px; color: #8a4a63; letter-spacing: .2em; opacity: 0; transition: opacity 1s ease; }
+  .sign.show { opacity: 1; }
+  .wax-seal { position: absolute; left: 22px; bottom: -22px; width: 58px; height: 58px; border-radius: 50% 46% 52% 48%;
+    background: radial-gradient(circle at 36% 32%, #ff6b9d, #d81b60 58%, #9c0f45);
+    box-shadow: 0 10px 24px rgba(156,15,69,.5), inset 0 2px 6px rgba(255,255,255,.45), inset 0 -4px 8px rgba(0,0,0,.28);
+    display: flex; align-items: center; justify-content: center; color: #ffe3ec; font-size: 25px;
+    text-shadow: 0 1px 3px rgba(0,0,0,.35); transform: rotate(-8deg); pointer-events: none; }
+  .next-wrap { margin-top: 34px; display: none; }
+  .next-wrap.show { display: block; animation: nextIn .7s ease; }
+  @keyframes nextIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- reasons ---------- */
+  .sec-title { font-size: clamp(28px, 8vw, 40px); margin: 0 0 8px; font-weight: 600;
+    text-shadow: 0 4px 26px rgba(255,107,157,.55), 0 0 40px rgba(255,77,141,.35); }
+  .sec-sub { margin: 0 0 24px; font-size: 14px; color: rgba(255,235,241,.78); letter-spacing: .1em; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(560px, 100%); }
+  .card { perspective: 800px; height: 158px; cursor: pointer; }
+  .card-inner { position: relative; width: 100%; height: 100%; transition: transform .75s cubic-bezier(.4,.1,.2,1); transform-style: preserve-3d; }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 16px; overflow: hidden;
+  }
+  .face.front {
+    background: linear-gradient(160deg, rgba(255,143,171,.30), rgba(255,61,113,.14));
+    border: 1px solid rgba(255,170,195,.55); backdrop-filter: blur(8px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.32), 0 0 26px rgba(255,77,141,.25), inset 0 0 30px rgba(255,143,171,.16);
+  }
+  .face.front::before { content: "♥"; position: absolute; font-size: 128px; line-height: 1; color: rgba(255,143,171,.16);
+    left: 50%; top: 52%; transform: translate(-50%,-50%) rotate(-8deg); pointer-events: none; }
+  .face.front .no { font-size: 12px; letter-spacing: .4em; text-indent: .4em; color: #ffb7cb; position: relative; }
+  .face.front .name { font-size: 21px; letter-spacing: .12em; position: relative; text-shadow: 0 2px 14px rgba(255,61,113,.6); }
+  .face.front .tap { font-size: 12px; color: rgba(255,220,230,.75); position: relative; }
+  .face.back {
+    transform: rotateY(180deg);
+    background: radial-gradient(circle at 50% 0%, #fff, transparent 60%), linear-gradient(160deg, #fff7f9, #ffdfe9); color: #6d2b47;
+    font-size: 15px; line-height: 1.85; box-shadow: 0 14px 34px rgba(0,0,0,.3), 0 0 30px rgba(255,143,171,.4);
+  }
+  .face.back .heart-s { color: #e91e63; font-size: 19px; line-height: 1; filter: drop-shadow(0 2px 6px rgba(233,30,99,.45)); }
+
+  /* ---------- question ---------- */
+  .q-heart { animation: beat 1.6s ease-in-out infinite; filter: drop-shadow(0 12px 32px rgba(255,77,125,.65)); }
+  .q-title { font-size: clamp(30px, 9vw, 46px); line-height: 1.45; margin: 20px 0 10px; font-weight: 600;
+    text-shadow: 0 4px 30px rgba(255,107,157,.55), 0 0 46px rgba(255,77,141,.35); }
+  .q-sub { margin: 0 0 14px; font-size: 15px; color: rgba(255,240,244,.85); line-height: 1.9; }
+  .q-roses { width: min(300px, 78vw); margin: 2px 0 20px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
+  .q-btns { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 64px; }
+  #yesBtn { transition: transform .35s ease, padding .35s ease, font-size .35s ease; }
+  #noBtn { position: relative; transition: left .3s ease, top .3s ease, transform .3s ease; touch-action: none; }
+  .plea { min-height: 26px; margin-top: 24px; font-size: 15px; color: #ffc7d6; letter-spacing: .06em;
+    text-shadow: 0 0 14px rgba(255,107,157,.7); }
+
+  /* ---------- success ---------- */
+  .yes-title { font-size: clamp(40px, 12vw, 62px); margin: 16px 0 10px; font-weight: 600;
+    background: linear-gradient(115deg, #ffe3ec, #ff8fab 45%, #ffd9a0 72%, #ff8fab);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 28px rgba(255,107,157,.55)); animation: shimmer 4s ease-in-out infinite; }
+  .yes-sub { font-size: 16px; line-height: 2; color: rgba(255,242,245,.92); margin: 0; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  .num-love { margin-top: 14px; font-size: 15px; letter-spacing: .5em; text-indent: .5em; color: #ffd9a0;
+    text-shadow: 0 0 18px rgba(255,190,110,.85); }
+  .together {
+    margin-top: 26px; padding: 18px 30px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255,143,171,.16), rgba(255,255,255,.06));
+    border: 1px solid rgba(255,183,203,.45); backdrop-filter: blur(8px);
+    box-shadow: 0 0 36px rgba(255,77,141,.30), inset 0 0 26px rgba(255,143,171,.14);
+  }
+  .together .label { font-size: 12.5px; letter-spacing: .35em; text-indent: .35em; color: #ffb7cb; }
+  .together .time { font-size: 30px; margin-top: 8px; font-variant-numeric: tabular-nums; letter-spacing: .06em;
+    text-shadow: 0 0 20px rgba(255,143,171,.8); }
+  .together .date { font-size: 13px; margin-top: 6px; color: rgba(255,235,241,.72); }
+  .together .known { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,183,203,.3);
+    font-size: 14.5px; letter-spacing: .08em; color: #ffd9e4; }
+  .together .known strong { color: #ff8fab; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .promise { margin-top: 24px; font-size: 15px; line-height: 2; color: rgba(255,240,244,.88); text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+
+  /* ---------- chrome ---------- */
+  .dots { position: fixed; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 8px;
+    bottom: calc(34px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  .dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.3); transition: all .4s ease; }
+  .dots span.on { background: #ff8fab; width: 22px; border-radius: 99px; box-shadow: 0 0 14px rgba(255,143,171,.95); }
+  #musicBtn {
+    position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; z-index: 6;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,183,203,.55);
+    background: rgba(30,14,52,.55); color: #ffd9e4; font-size: 19px; cursor: pointer; backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255,77,141,.35);
+  }
+  #musicBtn.playing { animation: spin 5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .burst-heart { position: fixed; z-index: 4; pointer-events: none; transform: translate(-50%, -50%); }
+  @media (prefers-reduced-motion: reduce) {
+    .big-heart, .q-heart, #musicBtn.playing, .screen.active, .next-wrap.show, .orbit, .orbit span,
+    .nebula, .aurora, .cloud, .moon, .moon-ring, .heart-halo, .btn, .cover-title, .yes-title,
+    .garland svg, .names-ribbon .rh { animation: none; }
+    .love-word { display: none; }
+  }
+  @media (max-width: 600px) {
+    .moon-wrap { width: 58px; height: 58px; top: 4%; right: 6%; }
+    .roses.bl, .roses.br { width: 132px; opacity: .94; }
+    .roses.tl { width: 104px; }
+    .heart-stage { width: 168px; height: 150px; margin-top: 20px; }
+  }
+  @media (max-width: 380px) {
+    .card { height: 146px; }
+    #letterText { font-size: 15.5px; min-height: 320px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="nebula n1" aria-hidden="true"></div>
+<div class="nebula n2" aria-hidden="true"></div>
+<div class="nebula n3" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"></div>
+<div class="ground-glow" aria-hidden="true"></div>
+<div class="cloud c1" aria-hidden="true"></div>
+<div class="cloud c2" aria-hidden="true"></div>
+<div class="cloud c3" aria-hidden="true"></div>
+<div class="moon-wrap" aria-hidden="true"><div class="moon-ring r2"></div><div class="moon-ring"></div><div class="moon"></div></div>
+<div id="loveWords" aria-hidden="true"></div>
+
+<!-- 玫瑰 SVG 定义 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="roseG" cx="42%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#ff9ebb"/><stop offset=".45" stop-color="#f43f6e"/>
+      <stop offset=".8" stop-color="#c9184a"/><stop offset="1" stop-color="#8f0f3a"/>
+    </radialGradient>
+    <radialGradient id="roseG2" cx="42%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#ffc2d4"/><stop offset=".5" stop-color="#ff7096"/>
+      <stop offset="1" stop-color="#d6336c"/>
+    </radialGradient>
+    <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#57cc99"/><stop offset="1" stop-color="#1b7a4d"/>
+    </linearGradient>
+    <g id="rose">
+      <path d="M-4 16 C-30 26 -44 14 -46 -2 C-28 -4 -12 2 -4 16Z" fill="url(#leafG)"/>
+      <path d="M6 18 C30 30 46 20 48 2 C30 0 14 5 6 18Z" fill="url(#leafG)"/>
+      <path d="M0 20 C-8 34 -4 46 0 54 C5 44 8 32 0 20Z" fill="#2a9d6e"/>
+      <circle cx="0" cy="0" r="27" fill="url(#roseG)"/>
+      <path d="M-27 2 A27 27 0 0 1 14 -23 A20 20 0 0 0 -19 12 A27 27 0 0 1 -27 2Z" fill="rgba(255,180,200,.5)"/>
+      <path d="M27 -4 A27 27 0 0 1 -8 26 A21 21 0 0 0 19 -14 A27 27 0 0 1 27 -4Z" fill="rgba(120,5,45,.35)"/>
+      <circle cx="0" cy="0" r="17" fill="url(#roseG2)"/>
+      <path d="M-16 -3 A16 16 0 0 1 10 -13 A12 12 0 0 0 -11 8 A16 16 0 0 1 -16 -3Z" fill="rgba(255,220,232,.55)"/>
+      <circle cx="0" cy="0" r="9.5" fill="url(#roseG)"/>
+      <path d="M-7 1 A7.5 7.5 0 0 1 6 -5 A5.5 5.5 0 0 0 -4 5 A7.5 7.5 0 0 1 -7 1Z" fill="rgba(255,200,218,.7)"/>
+      <circle cx="0" cy="0" r="3.6" fill="#7f0d36"/>
+    </g>
+    <g id="bouquet">
+      <use href="#rose" transform="translate(52,86) scale(.78) rotate(-16)"/>
+      <use href="#rose" transform="translate(150,90) scale(.72) rotate(18)"/>
+      <use href="#rose" transform="translate(100,58) scale(1.05)"/>
+      <use href="#rose" transform="translate(38,44) scale(.5) rotate(-24)"/>
+      <use href="#rose" transform="translate(164,42) scale(.48) rotate(26)"/>
+      <circle cx="72" cy="26" r="5" fill="#ffd9a0"/><circle cx="132" cy="20" r="4" fill="#ffb7cb"/>
+      <circle cx="100" cy="112" r="4.5" fill="#ff8fab"/><circle cx="22" cy="86" r="4" fill="#ffe3ae"/>
+      <circle cx="180" cy="84" r="4" fill="#ffe3ae"/>
+    </g>
+  </defs>
+</svg>
+<svg class="roses tl" viewBox="0 0 200 130" aria-hidden="true"><use href="#bouquet"/></svg>
+<svg class="roses bl" viewBox="0 0 200 130" aria-hidden="true"><use href="#bouquet"/></svg>
+<svg class="roses br" viewBox="0 0 200 130" aria-hidden="true"><use href="#bouquet"/></svg>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<canvas id="fx"></canvas>
+<button id="musicBtn" aria-label="音乐开关" title="音乐">♪</button>
+
+<main>
+  <!-- 1 封面 -->
+  <section class="screen active" id="s0">
+    <p class="cover-kicker">一 封 信 · 写 给 小 培 颖</p>
+    <p class="names-ribbon serif">孙思宇<span class="rh">♥</span>小培颖</p>
+    <h1 class="cover-title serif">有一句话<br />在心里放了很久</h1>
+    <div class="heart-stage" aria-hidden="true">
+      <div class="heart-halo"></div>
+      <div class="orbit" id="orbit1"></div>
+      <div class="orbit o2" id="orbit2"></div>
+      <div class="big-heart">
+        <svg width="104" height="96" viewBox="0 0 100 92"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset=".55" stop-color="#ff3d71"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M50 84C20 60 4 42 4 25 4 10 15 2 27 2c10 0 19 6 23 15C54 8 63 2 73 2c12 0 23 8 23 23 0 17-16 35-46 59z" fill="url(#hg)"/><ellipse cx="30" cy="24" rx="11" ry="7" fill="rgba(255,255,255,.5)" transform="rotate(-24 30 24)"/></svg>
+      </div>
+    </div>
+    <p class="cover-sub">今晚的星星很好看<br />但我更想让你看看我的心</p>
+    <p class="love-line serif" id="loveLine">星河滚烫，你是人间理想</p>
+    <p class="days-pill">我们已经认识 <strong id="knownDaysCover">785</strong> 天了</p>
+    <div style="height:26px"></div>
+    <button class="btn" id="openBtn">点 开 看 看</button>
+    <p class="hint">建议打开声音 · 慢慢看完</p>
+    <div class="mini-hearts" aria-hidden="true">♥ ♥ ♥</div>
+  </section>
+
+  <!-- 2 情书 -->
+  <section class="screen" id="s1">
+    <div class="letter-card">
+      <svg class="letter-rose" viewBox="-52 -34 104 96" aria-hidden="true"><use href="#rose"/></svg>
+      <h2 class="serif">小培颖，见字如面</h2>
+      <div class="letter-hearts" aria-hidden="true">♥ ♥ ♥</div>
+      <p id="letterText" class="serif"></p>
+      <div class="sign serif" id="sign">—— 孙思宇</div>
+      <div class="wax-seal" aria-hidden="true">♥</div>
+    </div>
+    <div class="next-wrap" id="letterNext">
+      <button class="btn" data-next="2">还 有 话 说</button>
+    </div>
+  </section>
+
+  <!-- 3 喜欢的理由 -->
+  <section class="screen" id="s2">
+    <h2 class="sec-title serif">喜欢小培颖的理由</h2>
+    <p class="sec-sub">点开每一张卡片 · 都是真心话 ♥</p>
+    <div class="cards" id="cards"></div>
+    <div class="next-wrap" id="cardsNext">
+      <button class="btn" data-next="3">最 后 一 句</button>
+    </div>
+  </section>
+
+  <!-- 4 告白提问 -->
+  <section class="screen" id="s3">
+    <div class="q-heart" aria-hidden="true">
+      <svg width="84" height="78" viewBox="0 0 100 92"><path d="M50 84C20 60 4 42 4 25 4 10 15 2 27 2c10 0 19 6 23 15C54 8 63 2 73 2c12 0 23 8 23 23 0 17-16 35-46 59z" fill="url(#hg)"/><ellipse cx="30" cy="24" rx="11" ry="7" fill="rgba(255,255,255,.5)" transform="rotate(-24 30 24)"/></svg>
+    </div>
+    <h2 class="q-title serif">小培颖<br />你愿意做我的女朋友吗？</h2>
+    <p class="q-sub">不用现在就完美<br />往后的日子，我们慢慢来</p>
+    <svg class="q-roses" viewBox="0 0 200 130" aria-hidden="true"><use href="#bouquet"/></svg>
+    <div class="q-btns" id="qBtns">
+      <button class="btn" id="yesBtn">愿 意 ♥</button>
+      <button class="btn ghost" id="noBtn">不愿意</button>
+    </div>
+    <p class="plea" id="plea"></p>
+  </section>
+
+  <!-- 5 成功 -->
+  <section class="screen" id="s4">
+    <div class="q-heart" aria-hidden="true">
+      <svg width="92" height="85" viewBox="0 0 100 92"><path d="M50 84C20 60 4 42 4 25 4 10 15 2 27 2c10 0 19 6 23 15C54 8 63 2 73 2c12 0 23 8 23 23 0 17-16 35-46 59z" fill="url(#hg)"/><ellipse cx="30" cy="24" rx="11" ry="7" fill="rgba(255,255,255,.5)" transform="rotate(-24 30 24)"/></svg>
+    </div>
+    <h2 class="yes-title serif">太好了！</h2>
+    <p class="yes-sub">小培颖，从今天起，我的未来里有你了。<br />往后余生，请多指教。</p>
+    <div class="num-love serif" aria-hidden="true">520 · 1314</div>
+    <div class="together">
+      <div class="label">我 们 在 一 起</div>
+      <div class="time" id="togetherTime">00:00:00</div>
+      <div class="date" id="togetherDate"></div>
+      <div class="known">从相识到今天，已经 <strong id="knownDaysFinal">785</strong> 天</div>
+    </div>
+    <p class="promise serif">星星会落幕，月亮会西沉<br />但我对你的喜欢，只会一天比一天多<br /><span style="color:#ffb7cb">—— 孙思宇 ♥ 小培颖</span></p>
+    <div style="height:24px"></div>
+    <button class="btn ghost" id="replayBtn">再 看 一 遍</button>
+  </section>
+</main>
+
+<nav class="dots" id="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></nav>
+
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var smallScreen = Math.min(window.innerWidth, window.innerHeight) < 520;
+
+  /* ============ 相识天数（2024-10-26 相识，2026-12-20 正好 785 天） ============ */
+  var MET_DATE = new Date(2024, 9, 26);
+  function knownDays() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.max(0, Math.round((today - MET_DATE) / 86400000));
+  }
+  document.getElementById("knownDaysCover").textContent = knownDays();
+  document.getElementById("knownDaysFinal").textContent = knownDays();
+
+  /* ============ 底部玫瑰花环 + 爱心轨道 ============ */
+  (function buildGarland() {
+    var g = document.getElementById("garland"), html = "";
+    var count = smallScreen ? 9 : 15;
+    for (var i = 0; i < count; i++) {
+      var s = 30 + (i % 3) * 7;
+      html += '<svg width="' + s + '" height="' + Math.round(s * .92) + '" viewBox="-52 -34 104 96" style="animation-delay:' +
+        (i * .28) + 's"><use href="#rose"/></svg>';
+    }
+    g.innerHTML = html;
+  })();
+  (function buildOrbits() {
+    function ring(id, n, radius, size, glyph) {
+      var box = document.getElementById(id);
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2;
+        var s = document.createElement("span");
+        s.textContent = glyph;
+        s.style.fontSize = size + "px";
+        s.style.marginLeft = (Math.cos(a) * radius - size / 2) + "px";
+        s.style.marginTop = (Math.sin(a) * radius * .88 - size / 2) + "px";
+        box.appendChild(s);
+      }
+    }
+    ring("orbit1", 8, 84, 17, "♥");
+    ring("orbit2", 6, 66, 12, "✦");
+  })();
+
+  /* ============ 封面轮播情话 ============ */
+  var loveLines = [
+    "星河滚烫，你是人间理想",
+    "满眼是你，满心欢喜",
+    "山野万里，你是我藏在微风中的欢喜",
+    "余生很长，想和你慢慢走",
+    "月亮很亮，亮也没用，没用也亮；我喜欢你，喜欢也没用，没用也喜欢",
+    "你是我绕过山河错落，才找到的人间烟火",
+    "往后余生，风雪是你，平淡是你",
+    "小培颖，我喜欢你，很久很久了"
+  ];
+  var lineIdx = 0, loveLineEl = document.getElementById("loveLine");
+  if (!reduced) setInterval(function () {
+    loveLineEl.style.opacity = "0";
+    setTimeout(function () {
+      lineIdx = (lineIdx + 1) % loveLines.length;
+      loveLineEl.textContent = loveLines[lineIdx];
+      loveLineEl.style.opacity = "1";
+    }, 620);
+  }, 4200);
+
+  /* ============ 飘浮情话 ============ */
+  var floatWords = ["喜欢你 ♥", "小培颖", "520", "1314", "一生一世", "心动", "想你了", "余生有你",
+    "满眼是你", "孙思宇 ♥ 小培颖", "星河滚烫", "人间理想", "晚安好梦", "只想和你在一起",
+    "你是我的例外", "朝朝暮暮", "岁岁年年", "执子之手", "与子偕老", "好喜欢你呀"];
+  var wordsBox = document.getElementById("loveWords"), wordCount = 0;
+  function spawnWord() {
+    if (reduced || wordCount >= 7 || document.hidden) return;
+    var el = document.createElement("span");
+    el.className = "love-word";
+    el.textContent = floatWords[Math.floor(Math.random() * floatWords.length)];
+    el.style.left = (2 + Math.random() * 82) + "%";
+    el.style.fontSize = (14 + Math.random() * 17) + "px";
+    el.style.setProperty("--drift", (Math.random() * 130 - 65) + "px");
+    el.style.setProperty("--op", (0.45 + Math.random() * 0.45).toFixed(2));
+    var dur = 9 + Math.random() * 6;
+    el.style.animationDuration = dur + "s";
+    wordsBox.appendChild(el); wordCount++;
+    setTimeout(function () { el.remove(); wordCount--; }, dur * 1000 + 100);
+  }
+  if (!reduced) { for (var wi = 0; wi < 4; wi++) setTimeout(spawnWord, wi * 900); setInterval(spawnWord, 2100); }
+
+  /* ============ 双层画布：星空花瓣（后）+ 爱心烟花（前） ============ */
+  var sky = document.getElementById("sky"), sctx = sky.getContext("2d");
+  var fx = document.getElementById("fx"), fctx = fx.getContext("2d");
+  var W = 0, H = 0, stars = [], milky = [], petals = [], fireflies = [], meteors = [];
+  var hearts = [], sparks = [], rings = [], floatHearts = [];
+  var MAX_HEARTS = 260, MAX_SPARKS = 420;
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = window.innerWidth; H = window.innerHeight;
+    [sky, fx].forEach(function (c) {
+      c.width = W * dpr; c.height = H * dpr;
+      c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+    var i, n;
+    stars = [];
+    n = Math.min(340, Math.floor(W * H / 3600));
+    var starColors = ["#ffffff", "#ffffff", "#ffe3ae", "#ffc7d6", "#d9c8ff"];
+    for (i = 0; i < n; i++) stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.7 + .4, p: Math.random() * Math.PI * 2,
+      s: .008 + Math.random() * .024,
+      color: starColors[Math.floor(Math.random() * starColors.length)]
+    });
+    /* 银河带 */
+    milky = [];
+    n = smallScreen ? 130 : 210;
+    for (i = 0; i < n; i++) {
+      var t = Math.random();
+      var bx = -W * .1 + t * W * 1.2;
+      var by = H * .72 - t * H * .62 + (Math.random() + Math.random() - 1) * H * .085;
+      milky.push({ x: bx, y: by, r: Math.random() * 1.15 + .3, p: Math.random() * Math.PI * 2,
+        color: Math.random() < .5 ? "255,220,235" : (Math.random() < .5 ? "220,205,255" : "255,238,205") });
+    }
+    petals = [];
+    n = smallScreen ? 44 : 64;
+    for (i = 0; i < n; i++) petals.push(newPetal(true));
+    fireflies = [];
+    n = smallScreen ? 20 : 30;
+    for (i = 0; i < n; i++) fireflies.push({
+      x: Math.random() * W, y: Math.random() * H, r: 1.4 + Math.random() * 2.4,
+      p: Math.random() * Math.PI * 2, sp: .006 + Math.random() * .014,
+      vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .24,
+      gold: Math.random() < .6
+    });
+  }
+  var petalColors = ["255,150,180", "255,205,220", "255,110,155", "244,63,110", "255,183,203", "255,225,235"];
+  function newPetal(anywhere) {
+    return {
+      x: Math.random() * (W + 90) - 45,
+      y: anywhere ? Math.random() * H : -26,
+      size: 5 + Math.random() * 11,
+      vy: .4 + Math.random() * .95,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: .008 + Math.random() * .018,
+      swayAmp: .7 + Math.random() * .9,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - .5) * .035,
+      alpha: .32 + Math.random() * .55,
+      color: petalColors[Math.floor(Math.random() * petalColors.length)]
+    };
+  }
+  function drawHeart(c, x, y, size, rot, color, alpha, outline) {
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(size / 50, size / 50);
+    c.globalAlpha = alpha; c.beginPath();
+    c.moveTo(0, 34);
+    c.bezierCurveTo(-30, 10, -46, -6, -46, -22);
+    c.bezierCurveTo(-46, -38, -33, -46, -21, -46);
+    c.bezierCurveTo(-11, -46, -3, -40, 0, -32);
+    c.bezierCurveTo(3, -40, 11, -46, 21, -46);
+    c.bezierCurveTo(33, -46, 46, -38, 46, -22);
+    c.bezierCurveTo(46, -6, 30, 10, 0, 34);
+    if (outline) { c.strokeStyle = color; c.lineWidth = 5; c.stroke(); }
+    else { c.fillStyle = color; c.fill(); }
+    c.restore();
+  }
+  var burstColors = ["#ff3d71", "#ff8fab", "#ffb7cb", "#ffd9a0", "#ffffff", "#ff7096"];
+  function burst(x, y, count, power) {
+    for (var i = 0; i < count && hearts.length < MAX_HEARTS; i++) {
+      var a = Math.random() * Math.PI * 2, v = (0.6 + Math.random() * 2.7) * (power || 1);
+      hearts.push({
+        x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.15,
+        size: 7 + Math.random() * 16, rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - .5) * .18, life: 1,
+        decay: .006 + Math.random() * .008,
+        color: burstColors[Math.floor(Math.random() * burstColors.length)],
+        outline: Math.random() < .18
+      });
+    }
+    rings.push({ x: x, y: y, r: 6, vr: 3.2 * (power || 1), life: 1 });
+  }
+  /* 烟花 */
+  var sparkColors = ["#ff5d8f", "#ffb7cb", "#ffd9a0", "#ffffff", "#c8a2ff", "#ff8fab", "#ffe3ae"];
+  function firework(x, y, scale) {
+    scale = scale || 1;
+    var color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+    var color2 = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+    var n = Math.round((smallScreen ? 42 : 58) * scale);
+    for (var i = 0; i < n && sparks.length < MAX_SPARKS; i++) {
+      var a = (i / n) * Math.PI * 2 + Math.random() * .12;
+      var v = (1.6 + Math.random() * 2.9) * scale;
+      sparks.push({
+        x: x, y: y, px: x, py: y,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        life: 1, decay: .009 + Math.random() * .009,
+        color: Math.random() < .72 ? color : color2,
+        w: 1.4 + Math.random() * 1.5
+      });
+    }
+    burst(x, y, Math.round(7 * scale), .75 * scale);
+  }
+  /* 爱心星座 */
+  function drawHeartConstellation(c, tick) {
+    var cx = Math.min(W * .17, 150), cy = Math.min(H * .17, 140);
+    var scale = (smallScreen ? 3.1 : 4.1);
+    var pts = [], i, t, x, y;
+    for (i = 0; i < 22; i++) {
+      t = (i / 22) * Math.PI * 2;
+      x = 16 * Math.pow(Math.sin(t), 3);
+      y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      pts.push({ x: cx + x * scale, y: cy - y * scale });
+    }
+    c.save();
+    c.strokeStyle = "rgba(255,170,200,.34)"; c.lineWidth = 1;
+    c.beginPath();
+    pts.forEach(function (p, idx) { if (idx === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y); });
+    c.closePath(); c.stroke();
+    pts.forEach(function (p, idx) {
+      var tw = .55 + Math.abs(Math.sin(tick * .03 + idx * .7)) * .45;
+      c.globalAlpha = tw; c.fillStyle = idx % 4 === 0 ? "#ffd9a0" : "#ffc7d6";
+      c.beginPath(); c.arc(p.x, p.y, idx % 4 === 0 ? 2.5 : 1.8, 0, Math.PI * 2); c.fill();
+      c.globalAlpha = tw * .35;
+      c.beginPath(); c.arc(p.x, p.y, 6, 0, Math.PI * 2); c.fill();
+    });
+    c.restore(); c.globalAlpha = 1;
+  }
+
+  var tick = 0, lastAmbientHeart = 0, lastFirework = 0;
+  function frame(now) {
+    tick++;
+    var i, s, p;
+    /* ---- 后层 ---- */
+    sctx.clearRect(0, 0, W, H);
+    for (i = 0; i < milky.length; i++) {
+      s = milky[i]; s.p += .012;
+      sctx.globalAlpha = .16 + Math.abs(Math.sin(s.p)) * .34;
+      sctx.fillStyle = "rgba(" + s.color + ",1)";
+      sctx.beginPath(); sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); sctx.fill();
+    }
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i]; s.p += s.s;
+      var a = .32 + Math.abs(Math.sin(s.p)) * .68;
+      sctx.globalAlpha = a; sctx.fillStyle = s.color;
+      sctx.beginPath(); sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); sctx.fill();
+      if (s.r > 1.6) {
+        sctx.globalAlpha = a * .55; sctx.strokeStyle = s.color; sctx.lineWidth = 1;
+        var L = 6 + Math.sin(s.p) * 2.5;
+        sctx.beginPath();
+        sctx.moveTo(s.x - L, s.y); sctx.lineTo(s.x + L, s.y);
+        sctx.moveTo(s.x, s.y - L); sctx.lineTo(s.x, s.y + L);
+        sctx.stroke();
+      }
+    }
+    sctx.globalAlpha = 1;
+    drawHeartConstellation(sctx, tick);
+    /* 流星 */
+    if (!reduced && Math.random() < .008 && meteors.length < 3) {
+      meteors.push({ x: W * (.3 + Math.random() * .65), y: Math.random() * H * .32,
+        vx: -(5 + Math.random() * 4.5), vy: 3.2 + Math.random() * 2.2, life: 1,
+        color: Math.random() < .5 ? "255,183,203" : "255,227,174" });
+    }
+    for (i = meteors.length - 1; i >= 0; i--) {
+      var m = meteors[i]; m.x += m.vx; m.y += m.vy; m.life -= .015;
+      if (m.life <= 0 || m.x < -80 || m.y > H + 40) { meteors.splice(i, 1); continue; }
+      var grad = sctx.createLinearGradient(m.x, m.y, m.x - m.vx * 15, m.y - m.vy * 15);
+      grad.addColorStop(0, "rgba(255,255,255," + (m.life * .95) + ")");
+      grad.addColorStop(.35, "rgba(" + m.color + "," + (m.life * .55) + ")");
+      grad.addColorStop(1, "rgba(" + m.color + ",0)");
+      sctx.strokeStyle = grad; sctx.lineWidth = 2.4; sctx.lineCap = "round";
+      sctx.beginPath(); sctx.moveTo(m.x, m.y); sctx.lineTo(m.x - m.vx * 15, m.y - m.vy * 15); sctx.stroke();
+      sctx.globalAlpha = m.life; sctx.fillStyle = "#fff";
+      sctx.beginPath(); sctx.arc(m.x, m.y, 2.4, 0, Math.PI * 2); sctx.fill(); sctx.globalAlpha = 1;
+    }
+    /* 花瓣雨 */
+    for (i = 0; i < petals.length; i++) {
+      p = petals[i];
+      if (!reduced) {
+        p.y += p.vy; p.sway += p.swaySpeed; p.rot += p.vr;
+        p.x += Math.sin(p.sway) * p.swayAmp + .28;
+        if (p.y > H + 32) petals[i] = p = newPetal(false);
+        if (p.x > W + 40) p.x = -30;
+      }
+      sctx.save(); sctx.translate(p.x, p.y); sctx.rotate(p.rot);
+      sctx.globalAlpha = p.alpha; sctx.fillStyle = "rgba(" + p.color + ",1)";
+      sctx.beginPath();
+      sctx.moveTo(0, -p.size);
+      sctx.bezierCurveTo(p.size * .85, -p.size * .4, p.size * .55, p.size * .72, 0, p.size);
+      sctx.bezierCurveTo(-p.size * .55, p.size * .72, -p.size * .85, -p.size * .4, 0, -p.size);
+      sctx.fill();
+      sctx.globalAlpha = p.alpha * .5; sctx.strokeStyle = "rgba(255,255,255,.8)"; sctx.lineWidth = .8;
+      sctx.beginPath(); sctx.moveTo(0, -p.size * .85); sctx.quadraticCurveTo(p.size * .18, 0, 0, p.size * .85); sctx.stroke();
+      sctx.restore();
+    }
+    sctx.globalAlpha = 1;
+    /* 萤火光点 */
+    for (i = 0; i < fireflies.length; i++) {
+      var f = fireflies[i];
+      if (!reduced) {
+        f.p += f.sp; f.x += f.vx + Math.sin(f.p * 2.1) * .28; f.y += f.vy + Math.cos(f.p * 1.7) * .22;
+        if (f.x < -12) f.x = W + 12; if (f.x > W + 12) f.x = -12;
+        if (f.y < -12) f.y = H + 12; if (f.y > H + 12) f.y = -12;
+      }
+      var fa = .22 + Math.abs(Math.sin(f.p)) * .68;
+      var fg = sctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.2);
+      fg.addColorStop(0, f.gold ? "rgba(255,224,160," + fa + ")" : "rgba(255,170,200," + fa + ")");
+      fg.addColorStop(1, "rgba(255,170,200,0)");
+      sctx.fillStyle = fg;
+      sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 4.2, 0, Math.PI * 2); sctx.fill();
+    }
+
+    /* ---- 前层 ---- */
+    fctx.clearRect(0, 0, W, H);
+    if (!reduced && now - lastAmbientHeart > 340 && floatHearts.length < 30) {
+      lastAmbientHeart = now;
+      floatHearts.push({
+        x: Math.random() * W, y: H + 26,
+        size: 9 + Math.random() * 19, vy: .55 + Math.random() * .95,
+        sway: Math.random() * Math.PI * 2, swaySpeed: .01 + Math.random() * .02,
+        rot: (Math.random() - .5) * .5,
+        alpha: .3 + Math.random() * .55,
+        color: burstColors[Math.floor(Math.random() * burstColors.length)],
+        outline: Math.random() < .3
+      });
+    }
+    for (i = floatHearts.length - 1; i >= 0; i--) {
+      var fh = floatHearts[i];
+      fh.y -= fh.vy; fh.sway += fh.swaySpeed;
+      fh.x += Math.sin(fh.sway) * .85;
+      if (fh.y < -34) { floatHearts.splice(i, 1); continue; }
+      var fade = Math.min(1, fh.y / (H * .16) + .15);
+      drawHeart(fctx, fh.x, fh.y, fh.size, fh.rot + Math.sin(fh.sway) * .14, fh.color, fh.alpha * fade, fh.outline);
+    }
+    /* 周期小烟花 */
+    if (!reduced && now - lastFirework > 5200 + Math.random() * 2600) {
+      lastFirework = now;
+      firework(W * (.14 + Math.random() * .72), H * (.1 + Math.random() * .3), .72);
+    }
+    for (i = sparks.length - 1; i >= 0; i--) {
+      var q = sparks[i];
+      q.px = q.x; q.py = q.y;
+      q.x += q.vx; q.y += q.vy; q.vy += .032; q.vx *= .986; q.vy *= .992; q.life -= q.decay;
+      if (q.life <= 0) { sparks.splice(i, 1); continue; }
+      fctx.globalAlpha = Math.min(1, q.life * 1.5);
+      fctx.strokeStyle = q.color; fctx.lineWidth = q.w; fctx.lineCap = "round";
+      fctx.beginPath(); fctx.moveTo(q.px, q.py); fctx.lineTo(q.x, q.y); fctx.stroke();
+    }
+    fctx.globalAlpha = 1;
+    for (i = rings.length - 1; i >= 0; i--) {
+      var rg = rings[i]; rg.r += rg.vr; rg.vr *= .94; rg.life -= .028;
+      if (rg.life <= 0) { rings.splice(i, 1); continue; }
+      fctx.globalAlpha = rg.life * .55; fctx.strokeStyle = "#ffb7cb"; fctx.lineWidth = 2;
+      fctx.beginPath(); fctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); fctx.stroke();
+    }
+    fctx.globalAlpha = 1;
+    for (i = hearts.length - 1; i >= 0; i--) {
+      var hp = hearts[i];
+      hp.x += hp.vx; hp.y += hp.vy; hp.vy += .045; hp.vx *= .985; hp.rot += hp.vr; hp.life -= hp.decay;
+      if (hp.life <= 0) { hearts.splice(i, 1); continue; }
+      drawHeart(fctx, hp.x, hp.y, hp.size * Math.min(1, hp.life * 2), hp.rot, hp.color,
+        Math.min(1, hp.life * 1.6), hp.outline);
+    }
+    requestAnimationFrame(frame);
+  }
+  resize(); window.addEventListener("resize", resize);
+  requestAnimationFrame(frame);
+
+  /* 点哪里，哪里冒爱心 + 弹情话 */
+  var popWords = ["喜欢你 ♥", "心动了", "小培颖", "520", "想你", "满眼是你", "好喜欢你", "1314", "余生有你"];
+  document.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("button") || e.target.closest(".card")) return;
+    burst(e.clientX, e.clientY, 16, .95);
+    var el = document.createElement("span");
+    el.className = "pop-word serif";
+    el.textContent = popWords[Math.floor(Math.random() * popWords.length)];
+    el.style.left = e.clientX + "px"; el.style.top = e.clientY + "px";
+    el.style.fontSize = (17 + Math.random() * 9) + "px";
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 1550);
+  });
+  /* 滑动爱心拖尾 */
+  var lastTrail = 0;
+  document.addEventListener("pointermove", function (e) {
+    if (reduced) return;
+    var now = performance.now();
+    if (now - lastTrail < 70 || hearts.length > MAX_HEARTS - 30) return;
+    lastTrail = now;
+    hearts.push({
+      x: e.clientX + (Math.random() * 14 - 7), y: e.clientY + (Math.random() * 10 - 5),
+      vx: (Math.random() - .5) * .5, vy: -(.5 + Math.random() * .8),
+      size: 7 + Math.random() * 9, rot: (Math.random() - .5) * .7, vr: (Math.random() - .5) * .08,
+      life: .85, decay: .02 + Math.random() * .012,
+      color: burstColors[Math.floor(Math.random() * burstColors.length)],
+      outline: Math.random() < .25
+    });
+  }, { passive: true });
+
+  /* ============ 音乐（WebAudio 合成钢琴琶音 + 和声） ============ */
+  var audioCtx = null, musicTimer = null, musicOn = false, noteIdx = 0;
+  var melody = [
+    261.63, 329.63, 392.00, 523.25, 392.00, 329.63,
+    246.94, 293.66, 392.00, 493.88, 392.00, 293.66,
+    220.00, 261.63, 329.63, 440.00, 329.63, 261.63,
+    174.61, 220.00, 261.63, 349.23, 261.63, 220.00
+  ];
+  function playNote(freq, when, vol) {
+    var o = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    o2.type = "triangle"; o2.frequency.value = freq * 2;
+    var g2 = audioCtx.createGain(); g2.gain.value = .18;
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(vol, when + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, when + 1.9);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(audioCtx.destination);
+    o.start(when); o2.start(when); o.stop(when + 2); o2.stop(when + 2);
+  }
+  function startMusic() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (musicOn) return;
+    musicOn = true;
+    document.getElementById("musicBtn").classList.add("playing");
+    var step = function () {
+      if (!musicOn) return;
+      var t = audioCtx.currentTime + .05;
+      var f = melody[noteIdx % melody.length];
+      playNote(f, t, .15);
+      if (noteIdx % 6 === 0) playNote(f / 2, t, .10);
+      if (noteIdx % 3 === 2) playNote(f * 1.5, t + .12, .045); /* 轻和声 */
+      noteIdx++;
+      musicTimer = setTimeout(step, 460);
+    };
+    step();
+  }
+  function stopMusic() {
+    musicOn = false; clearTimeout(musicTimer);
+    document.getElementById("musicBtn").classList.remove("playing");
+  }
+  document.getElementById("musicBtn").addEventListener("click", function () {
+    if (musicOn) stopMusic(); else startMusic();
+  });
+
+  /* ============ 页面切换 ============ */
+  var screens = [0, 1, 2, 3, 4].map(function (i) { return document.getElementById("s" + i); });
+  var dots = document.querySelectorAll("#dots span");
+  var current = 0;
+  function go(n) {
+    screens[current].classList.remove("active");
+    dots[current].classList.remove("on");
+    current = n;
+    screens[current].classList.add("active");
+    dots[current].classList.add("on");
+    burst(W / 2, H * .34, 26, 1.1);
+    firework(W * (.2 + Math.random() * .6), H * .18, .8);
+    if (n === 1) typeLetter();
+  }
+  document.querySelectorAll("[data-next]").forEach(function (b) {
+    b.addEventListener("click", function () { go(parseInt(b.dataset.next, 10)); });
+  });
+  document.getElementById("openBtn").addEventListener("click", function () {
+    startMusic();
+    burst(W / 2, H / 2, 52, 1.4);
+    firework(W * .28, H * .24, 1); firework(W * .72, H * .2, 1);
+    setTimeout(function () { go(1); }, 500);
+  });
+
+  /* ============ 打字机情书 ============ */
+  var letter =
+    "小培颖，有些话当面说，\n怕紧张得说不完整，\n所以写在这里，慢慢说给你听。\n\n" +
+    "从认识你到今天，已经 " + knownDays() + " 天了。\n这 " + knownDays() + " 天里，普通的日子好像都有了光。\n开心的时候想第一个告诉你，\n累的时候，也想听听你的声音。\n\n" +
+    "我不想只做你通讯录里的一个名字。\n我想陪你吃饭、散步、看晚霞，\n也陪你熬过每一个不开心的夜晚。\n\n" +
+    "星星有很多颗，月亮只有一个。\n而我心里，也只住着一个你。";
+  var typed = false;
+  function typeLetter() {
+    if (typed) return; typed = true;
+    var el = document.getElementById("letterText");
+    if (reduced) {
+      el.textContent = letter;
+      document.getElementById("sign").classList.add("show");
+      document.getElementById("letterNext").classList.add("show");
+      return;
+    }
+    var i = 0;
+    el.innerHTML = '<span class="cursor"></span>';
+    var timer = setInterval(function () {
+      i++;
+      el.innerHTML = "";
+      el.appendChild(document.createTextNode(letter.slice(0, i)));
+      var c = document.createElement("span"); c.className = "cursor"; el.appendChild(c);
+      if (i >= letter.length) {
+        clearInterval(timer);
+        setTimeout(function () {
+          el.textContent = letter;
+          document.getElementById("sign").classList.add("show");
+          document.getElementById("letterNext").classList.add("show");
+          burst(W / 2, H * .3, 26, 1);
+          firework(W / 2, H * .16, .9);
+        }, 500);
+      }
+    }, 88);
+    el.parentElement.addEventListener("click", function skip() {
+      if (i < letter.length) i = letter.length - 1;
+    });
+  }
+
+  /* ============ 喜欢的理由卡片 ============ */
+  var reasons = [
+    { name: "你的笑", text: "你一笑，我一整天的疲惫就都散了。想看你笑，很多很多次。" },
+    { name: "你的声音", text: "世界再吵，听见你的声音，心里一下子就安静了。" },
+    { name: "和你聊天", text: "聊什么其实不重要。重要的是，屏幕那头是你。" },
+    { name: "往后的日子", text: "每一个关于未来的计划里，我都偷偷把你加了进去。" }
+  ];
+  var cardsBox = document.getElementById("cards"), flippedCount = 0;
+  reasons.forEach(function (r, idx) {
+    var card = document.createElement("div");
+    card.className = "card"; card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", r.name);
+    card.innerHTML =
+      '<div class="card-inner">' +
+        '<div class="face front"><div class="no">0' + (idx + 1) + '</div>' +
+        '<div class="name serif">' + r.name + '</div><div class="tap">点开看看 ♥</div></div>' +
+        '<div class="face back serif"><div class="heart-s">♥</div><div>' + r.text + '</div></div>' +
+      '</div>';
+    function flip() {
+      if (!card.classList.contains("flipped")) {
+        card.classList.add("flipped");
+        flippedCount++;
+        var rect = card.getBoundingClientRect();
+        burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20, 1);
+        if (flippedCount >= reasons.length) {
+          setTimeout(function () {
+            document.getElementById("cardsNext").classList.add("show");
+            burst(W / 2, H * .4, 40, 1.3);
+            firework(W * .3, H * .2, .9); firework(W * .7, H * .16, .9);
+          }, 650);
+        }
+      }
+    }
+    card.addEventListener("click", flip);
+    card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    cardsBox.appendChild(card);
+  });
+
+  /* ============ “不愿意”按钮逃跑 ============ */
+  var noBtn = document.getElementById("noBtn"), yesBtn = document.getElementById("yesBtn"),
+      plea = document.getElementById("plea"), dodges = 0;
+  var pleas = [
+    "再想想嘛……", "真的吗？我不信", "你点不到我的，嘿嘿",
+    "我会难过的……", "求求你了嘛", "星星和月亮都替我着急了",
+    "玫瑰都开好了，就差你点头", "好啦好啦，点左边那个",
+    "左边那个才是正确答案 ♥"
+  ];
+  var noTexts = ["不愿意", "真的不", "再想想", "别点我", "点不到", "放弃吧", "好吧…", "点左边"];
+  function dodge() {
+    dodges++;
+    plea.textContent = pleas[Math.min(dodges - 1, pleas.length - 1)];
+    noBtn.textContent = noTexts[Math.min(dodges, noTexts.length - 1)];
+    var bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+    var maxX = Math.max(10, W - bw - 16), maxY = Math.max(90, H - bh - 100);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = (10 + Math.random() * (maxX - 10)) + "px";
+    noBtn.style.top = (90 + Math.random() * (maxY - 90)) + "px";
+    noBtn.style.zIndex = "7";
+    var shrink = Math.max(.62, 1 - dodges * .055);
+    noBtn.style.transform = "scale(" + shrink + ")";
+    var grow = Math.min(1.55, 1 + dodges * .085);
+    yesBtn.style.transform = "scale(" + grow + ")";
+    burst(W / 2, H * .3, 8, .7);
+    if (navigator.vibrate) navigator.vibrate(18);
+  }
+  noBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); dodge(); });
+  noBtn.addEventListener("mouseenter", function () { if (window.matchMedia("(hover:hover)").matches) dodge(); });
+  noBtn.addEventListener("click", function (e) { e.preventDefault(); });
+
+  /* ============ 答应啦 ============ */
+  var togetherTimer = null;
+  yesBtn.addEventListener("click", function () {
+    noBtn.style.display = "none";
+    go(4);
+    if (navigator.vibrate) navigator.vibrate([60, 60, 120]);
+    /* 爱心 + 烟花盛大连放 */
+    var rounds = 0;
+    var fire = setInterval(function () {
+      firework(W * (.12 + Math.random() * .76), H * (.1 + Math.random() * .42), 1.05);
+      burst(W * (.15 + Math.random() * .7), H * (.2 + Math.random() * .45), 30, 1.3);
+      if (++rounds >= 12) clearInterval(fire);
+    }, 460);
+    burst(W / 2, H * .4, 70, 1.7);
+    firework(W / 2, H * .22, 1.35);
+    /* 爱心雨 */
+    for (var i = 0; i < 26; i++) {
+      floatHearts.push({
+        x: Math.random() * W, y: H + 20 + Math.random() * H * .5,
+        size: 12 + Math.random() * 22, vy: .9 + Math.random() * 1.3,
+        sway: Math.random() * Math.PI * 2, swaySpeed: .012 + Math.random() * .02,
+        rot: (Math.random() - .5) * .5, alpha: .55 + Math.random() * .45,
+        color: burstColors[Math.floor(Math.random() * burstColors.length)],
+        outline: Math.random() < .2
+      });
+    }
+    /* 在一起计时 */
+    var start = Date.now();
+    var d = new Date(start);
+    document.getElementById("togetherDate").textContent =
+      "始于 " + d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+    clearInterval(togetherTimer);
+    var timeEl = document.getElementById("togetherTime");
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    var elapsed = 0;
+    function update() {
+      var sec = Math.max(elapsed, Math.floor((Date.now() - start) / 1000));
+      timeEl.textContent = pad(Math.floor(sec / 3600)) + ":" + pad(Math.floor(sec % 3600 / 60)) + ":" + pad(sec % 60);
+      elapsed++;
+    }
+    update(); togetherTimer = setInterval(update, 1000);
+  });
+
+  document.getElementById("replayBtn").addEventListener("click", function () {
+    typed = false; flippedCount = 0; dodges = 0;
+    document.getElementById("letterText").textContent = "";
+    document.getElementById("sign").classList.remove("show");
+    document.getElementById("letterNext").classList.remove("show");
+    document.getElementById("cardsNext").classList.remove("show");
+    document.querySelectorAll(".card.flipped").forEach(function (c) { c.classList.remove("flipped"); });
+    noBtn.style.display = ""; noBtn.style.position = "relative";
+    noBtn.style.left = ""; noBtn.style.top = ""; noBtn.style.transform = "";
+    noBtn.textContent = "不愿意"; plea.textContent = "";
+    yesBtn.style.transform = "";
+    go(0);
+  });
+})();
+</script>
+</body>
+</html>
